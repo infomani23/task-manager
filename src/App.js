@@ -37,16 +37,23 @@ function App() {
     setTask("");
   };
 
+// delete task
+
   const deleteTask = (index) => {
     const newTasks = tasks.filter((t, i) => i !== index);
     setTasks(newTasks);
   };
+
+  // toggle task
 
   const toggleTask = (index) => {
     const newTasks = [...tasks];
     newTasks[index].completed = !newTasks[index].completed;
     setTasks(newTasks);
   };
+
+
+  // edit task
 
   const editTask = (index) => {
     setTask(tasks[index].text);
