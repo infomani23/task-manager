@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import { FaPlus, FaEdit, FaTrash } from "react-icons/fa";
 
 function App() {
-
   const [task, setTask] = useState("");
   const [tasks, setTasks] = useState([]);
   const [editIndex, setEditIndex] = useState(null);
@@ -20,10 +19,9 @@ function App() {
     localStorage.setItem("tasks", JSON.stringify(tasks));
   }, [tasks]);
 
-  // add task
-
+  // Add task
   const addTask = () => {
-    if (task === "") return;
+    if (task.trim() === "") return;
 
     if (editIndex !== null) {
       const updatedTasks = [...tasks];
@@ -37,57 +35,55 @@ function App() {
     setTask("");
   };
 
-// delete task
-
+  // Delete task
   const deleteTask = (index) => {
     const newTasks = tasks.filter((t, i) => i !== index);
     setTasks(newTasks);
   };
 
-  // toggle task
-
+  // Toggle task
   const toggleTask = (index) => {
     const newTasks = [...tasks];
     newTasks[index].completed = !newTasks[index].completed;
     setTasks(newTasks);
   };
 
-
-  // edit task
-
+  // Edit task
   const editTask = (index) => {
     setTask(tasks[index].text);
     setEditIndex(index);
   };
 
   return (
-  <div className="container">
+    <div className="container">
+      <h1>Task Manager</h1>
 
-    <h1>Task Manager</h1>
+      <p className="task-count">
+        Total Tasks: {tasks.length}
+      </p>
 
-   <div className="input-box">
+      <div className="input-box">
+        <input
+          type="text"
+          placeholder="Enter a task..."
+          value={task}
+          onChange={(e) => setTask(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") addTask();
+          }}
+        />
 
-  <input
-    type="text"
-    placeholder="Enter task..."
-    value={task}
-    onChange={(e)=>setTask(e.target.value)}
-    onKeyDown={(e)=>{
-      if(e.key==="Enter"){
-        addTask();
-      }
-    }}
-  />
+        <button onClick={addTask}>
+          {editIndex !== null ? <FaEdit /> : <FaPlus />}
+        </button>
+      </div>
 
-  <button onClick={addTask}>
-    {editIndex !== null ? <FaEdit /> : <FaPlus />}
-  </button>
-
-</div>
-
-   <ul>
+      {tasks.length === 0 ? (
+        <p className="empty">No tasks yet. Add one!</p>
+      ) : (
+     <ul>
   {tasks.map((t,index)=>(
-    <li key={index}>
+    <li key={index} className={`task ${t.completed ? "completed" : ""}`}>
 
       <span
         className={t.completed ? "completed" : ""}
@@ -111,9 +107,9 @@ function App() {
     </li>
   ))}
 </ul>
-
-  </div>
-);
+      )}
+    </div>
+  );
 }
 
 export default App;
