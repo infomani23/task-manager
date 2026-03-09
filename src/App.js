@@ -20,6 +20,8 @@ function App() {
     localStorage.setItem("tasks", JSON.stringify(tasks));
   }, [tasks]);
 
+  // add task
+
   const addTask = () => {
     if (task === "") return;
 
